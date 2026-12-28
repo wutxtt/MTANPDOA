@@ -42,6 +42,10 @@ for targetTask = 1:numTasks
                 % 迁移数量基于相似度和种群大小
 
                 migrateNum = min(B-r, ceil(0.15*sourceSize));
+%                 baseMigrateRate = 0.15;
+%                 similarityBonus = 0.1 * (taskSimilarity(targetTask, sourceTask) - similarityThreshold);
+%                 migrateRate = min(0.25, baseMigrateRate + similarityBonus);
+%                 migrateNum = max(1, ceil(migrateRate * sourceSize));
                 
                 % 基于帕累托前沿选择优质个体
                 [FrontNo, ~] = NDSort(sourceObjs, sourceSize);

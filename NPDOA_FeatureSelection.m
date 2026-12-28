@@ -126,7 +126,7 @@ while FE < FEmax
     history.FE(gen+1,1) = FE;
     history.offspring(gen,:) = q;
     history.migrants(gen,1) = r;
-    end
+    
 %     if gen > 1 && mod(gen, 1) == 0
 %         % 使用增强型迁移机制
 %         [taskPopulations, taskObjs] = directTaskTransfer(...
@@ -169,6 +169,7 @@ while FE < FEmax
                 t, bestAcc, avgFeatures, size(taskPopulations{t}, 1));
         end
     end
+end
 
 
 assert(FE == FEmax && FE == sum(N)+sum(history.offspring(:))+sum(history.migrants));
